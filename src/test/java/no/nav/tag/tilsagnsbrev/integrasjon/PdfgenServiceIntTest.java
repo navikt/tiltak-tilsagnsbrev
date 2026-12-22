@@ -4,6 +4,7 @@ import no.nav.tag.tilsagnsbrev.Testdata;
 import no.nav.tag.tilsagnsbrev.dto.tilsagnsbrev.Tilsagn;
 import no.nav.tag.tilsagnsbrev.dto.tilsagnsbrev.TilsagnUnderBehandling;
 import no.nav.tag.tilsagnsbrev.mapper.TiltakType;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -12,7 +13,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.context.ActiveProfiles;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
 import static no.nav.tag.tilsagnsbrev.integrasjon.ArenaConsumer.topic;
@@ -167,7 +167,7 @@ public class PdfgenServiceIntTest {
 
         PDDocument pdf = null;
         try {
-            pdf = PDDocument.load(new ByteArrayInputStream(pdfBytes));
+            pdf = Loader.loadPDF(pdfBytes);
             pdf.save("src/test/resources/PDF/" + tiltakType.name() + ".pdf");
             pdf.close();
         } catch (IOException e) {
